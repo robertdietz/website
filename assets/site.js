@@ -23,7 +23,7 @@
   // The traffic at the bottom of the Images page moves one character at a
   // time. This is the pause between steps, in thousandths of a second:
   // bigger is slower (90 crosses the picture in about 20 seconds).
-  var TRAFFIC_STEP_MS = 90;
+  var TRAFFIC_STEP_MS = 200;
 
   // Which way the traffic drives: 'right' or 'left'.
   var TRAFFIC_DIRECTION = 'right';

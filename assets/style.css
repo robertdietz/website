@@ -55,22 +55,30 @@
   --gap: calc(11.9 * var(--u));       /* between one caption and the next painting */
   --side: max(10px, var(--u));        /* smallest margin left and right */
 
-  /* Text sizes, in units. */
-  --menu-size: calc(1.734 * var(--u));
+  /* Text sizes. The menu and the About page are fixed sizes, like on Cargo,
+     so they never grow with the window. */
+  --menu-size: 19.18px;
   --caption-size: max(11px, calc(1.2 * var(--u)));
   --body-size: max(13px, calc(1.31 * var(--u)));
-  --cv-size: 14.5px;                    /* the About page: a fixed size, like on Cargo */
+  --cv-size: 14.5px;                    /* the About page */
+
+  /* The About column is never narrower than this many characters while the
+     menu is down the left side (it was about this wide in your screenshot). */
+  --cv-min-chars: 43;
 
   --mono: "Libertinus Mono", "Courier New", Courier, monospace;
 }
 
-/* Phones, and any window taller than it is wide. */
-@media (orientation: portrait) {
+/* Mobile view: windows 768px wide or less (where Cargo switches too), and
+   any window taller than it is wide. The menu moves to the top, and the menu
+   and the About text are the same fixed size. */
+@media (orientation: portrait), (max-width: 768px) {
   :root {
     --u: max(1.44vh, 2.49vw);
     --feed-top: calc(7.2 * var(--u));
     --side: 10px;
-    --menu-size: max(16px, calc(0.75 * var(--u)));
+    --menu-size: 16px;
+    --cv-size: var(--menu-size);
   }
 }
 
@@ -131,7 +139,7 @@ a:active,
 .menu {
   position: fixed;
   z-index: 10;
-  top: calc(3.6 * var(--u));
+  top: calc(2 * var(--u) + 18.8px);
   left: var(--u);
   display: flex;
   flex-direction: column;
@@ -145,14 +153,14 @@ a:active,
   color: var(--menu);
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait), (max-width: 768px) {
   .menu {
     top: 0;
     left: 0;
     right: 0;
     flex-direction: row;
     justify-content: space-around;
-    padding: 9px 5vw 0;
+    padding: calc(var(--u) - 2px) 5vw 0;
     line-height: 1.6;
     pointer-events: none; /* clicks between the two words reach the painting underneath */
   }
@@ -330,6 +338,7 @@ body.zoom-open {
   /* 5 units and one empty line above your name, as on Cargo. */
   padding: calc(5 * var(--u) + 1.3em) 0 calc(10 * var(--u));
   width: calc(50% - 25 * var(--u));
+  min-width: calc(var(--cv-min-chars) * (1ch + 0.015em));
   font-size: var(--cv-size);
   letter-spacing: 0.015em;
 }
@@ -361,13 +370,13 @@ body.zoom-open {
   margin-bottom: 0;
 }
 
-@media (orientation: portrait) {
+@media (orientation: portrait), (max-width: 768px) {
+  /* Across the screen with a small margin each side, like on Cargo. */
   .cv {
     width: auto;
-    max-width: 30em;
-    margin: 0 auto;
-    padding: calc(7.2 * var(--u)) 20px 60px;
-    font-size: var(--body-size);
+    min-width: 0;
+    margin: 0;
+    padding: calc(2.1 * var(--u) + 41.6px) calc(1.2 * var(--u)) 60px;
   }
 }
 

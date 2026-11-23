@@ -44,10 +44,11 @@
   --link: #0000ff;
   --link-visited: rgba(255, 162, 0, 0.85);
 
-  /* Captions under the paintings. They are there (search engines and screen
-     readers see them, and you can select them) but invisible, like on Cargo.
-     To show them, change "transparent" to var(--text). */
-  --feed-caption: transparent;
+  /* Captions under the paintings. "hidden" keeps their space on the page but
+     never shows them, not even when someone selects the page or searches
+     it, so a caption only appears when its painting is clicked open.
+     To show a caption under every painting, change "hidden" to "visible". */
+  --feed-captions: hidden;
 
   /* Spacing, in units. */
   --feed-top: calc(5.4 * var(--u));   /* above the first painting */
@@ -221,8 +222,9 @@ a:active,
   padding-top: calc(0.52 * var(--u));
   font-size: var(--caption-size);
   line-height: 1.3;
-  color: var(--feed-caption);
+  color: var(--text);
   text-align: center;
+  visibility: var(--feed-captions);
 }
 
 .feed-empty {

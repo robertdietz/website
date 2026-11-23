@@ -20,7 +20,16 @@
   // a trackpad swipe doesn't close it again straight away.
   var SCROLL_GRACE_MS = 450;
 
+  // The traffic at the bottom of the Images page moves one character at a
+  // time. This is the pause between steps, in thousandths of a second:
+  // bigger is slower (90 crosses the picture in about 20 seconds).
+  var TRAFFIC_STEP_MS = 90;
+
+  // Which way the traffic drives: 'right' or 'left'.
+  var TRAFFIC_DIRECTION = 'right';
+
   prettyLinks();
+  driveTraffic();
 
   var feed = document.getElementById('feed');
   if (!feed) return; // not the Images page
@@ -271,6 +280,79 @@
       '"move-pictures-from-cargo.html" (in the tools folder) to copy them into this ' +
       'website before you cancel Cargo.';
     document.body.appendChild(note);
+  }
+
+  // The traffic: think of the picture as a grid of letters. Every step, each
+  // spot in the grid takes the character of its neighbour, so the cars move
+  // one whole character at a time instead of sliding. Without JavaScript the
+  // picture simply stands still.
+  function driveTraffic() {
+    var art = document.querySelector('.traffic-art');
+    if (!art) return;
+
+    // The picture as rows of single characters, all padded to the same length.
+    var rows = art.textContent.replace(/\n+$/, '').split('\n').map(function (line) {
+      return Array.from(line);
+    });
+    var width = Math.max.apply(null, rows.map(function (row) { return row.length; }));
+    rows.forEach(function (row) {
+      while (row.length < width) row.push(' ');
+    });
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var columns = width;
+    var step = 0;
+    var lastStep = 0;
+    var onScreen = true;
+
+    // How many characters fit across the window (plus one spare).
+    function measure() {
+      var probe = document.createElement('span');
+      probe.textContent = new Array(101).join('x');
+      probe.style.cssText = 'position:absolute;visibility:hidden';
+      art.appendChild(probe);
+      var charWidth = probe.getBoundingClientRect().width / 100 || 8;
+      art.removeChild(probe);
+      columns = Math.ceil(art.parentNode.clientWidth / charWidth) + 1;
+    }
+
+    // Writes the whole grid for the current step. The picture repeats, so it
+    // loops without a gap.
+    function draw() {
+      var shift = TRAFFIC_DIRECTION === 'left' ? step : width - step;
+      art.textContent = rows.map(function (row) {
+        var line = '';
+        for (var column = 0; column < columns; column++) {
+          line += row[(column + shift) % width];
+        }
+        return line;
+      }).join('\n');
+    }
+
+    function tick(now) {
+      window.requestAnimationFrame(tick);
+      if (!onScreen || document.body.classList.contains('zoom-open')) return;
+      if (reduceMotion && reduceMotion.matches) return;
+      if (now - lastStep < TRAFFIC_STEP_MS) return;
+      // Keep an even pace, but don't race to catch up after a pause.
+      lastStep = now - lastStep > TRAFFIC_STEP_MS * 4 ? now : lastStep + TRAFFIC_STEP_MS;
+      step = (step + 1) % width;
+      draw();
+    }
+
+    measure();
+    draw();
+    window.addEventListener('resize', function () {
+      measure();
+      draw();
+    });
+    // Rest while the traffic is scrolled out of view.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+      }).observe(art);
+    }
+    window.requestAnimationFrame(tick);
   }
 
   // Links are written as "cv.html" and "index.html" so the site also works

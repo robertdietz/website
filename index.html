@@ -35,19 +35,16 @@
   <noscript><p class="noscript">Please turn on JavaScript to see the paintings.</p></noscript>
 </main>
 
-<!-- The traffic at the bottom of the page: two copies side by side, so it loops. -->
+<!-- The traffic at the bottom of the page. site.js moves it one character at
+     a time, so each spot in the grid just switches between a space and a
+     letter. The speed is set at the top of assets/site.js. -->
 <div class="traffic" aria-hidden="true">
-<div class="traffic-track"><pre>                                                                                                                          __________________________  ___                                                                             
+<pre class="traffic-art">                                                                                                                          __________________________  ___                                                                             
                                                                                          _________________________       |                          ||   \                                                                            
                      /\\      _____                          _____                      |   |     |     |    | |  \      |        ~~~~--            || ---“-.               __                                                        
       ,-----,       /  \\____/__|__\_                    ___/__|__\___                  |___|_____|_____|____|_|___\     |              ….          ||    |__\_               \, ,----,            ,-----,                            
    ,--'---:---`--, /   | _      |    ` |                |      |      `|                |                    | |    \    |                          ||         ‘]             ,----:---`-*,     ,--'---:---`--,                       
-  ==(o)-----(o)==J      `(o)-------(o)=                 `(o)------(o)'                  `--(o)(o)--------------(o)--'    `---(o)(o)-----------(o)(o)’'''----(o)-"             =(o)----(o)==”    ==(o)-----(o)=-'                      </pre><pre>                                                                                                                          __________________________  ___                                                                             
-                                                                                         _________________________       |                          ||   \                                                                            
-                     /\\      _____                          _____                      |   |     |     |    | |  \      |        ~~~~--            || ---“-.               __                                                        
-      ,-----,       /  \\____/__|__\_                    ___/__|__\___                  |___|_____|_____|____|_|___\     |              ….          ||    |__\_               \, ,----,            ,-----,                            
-   ,--'---:---`--, /   | _      |    ` |                |      |      `|                |                    | |    \    |                          ||         ‘]             ,----:---`-*,     ,--'---:---`--,                       
-  ==(o)-----(o)==J      `(o)-------(o)=                 `(o)------(o)'                  `--(o)(o)--------------(o)--'    `---(o)(o)-----------(o)(o)’'''----(o)-"             =(o)----(o)==”    ==(o)-----(o)=-'                      </pre></div>
+  ==(o)-----(o)==J      `(o)-------(o)=                 `(o)------(o)'                  `--(o)(o)--------------(o)--'    `---(o)(o)-----------(o)(o)’'''----(o)-"             =(o)----(o)==”    ==(o)-----(o)=-'                      </pre>
 </div>
 
 <!-- The zoomed painting. Hidden until a painting is clicked. -->

@@ -41,8 +41,8 @@
   --background: #ffffff;
   --text: rgba(0, 0, 0, 0.75);
   --menu: rgba(255, 162, 0, 0.85);
-  --link: #0000ff;
-  --link-visited: rgba(255, 162, 0, 0.85);
+  --link: #0000ff;                      /* links to other websites */
+  --link-here: rgba(255, 162, 0, 0.85); /* links to pages of this website */
 
   /* Captions under the paintings. "hidden" keeps their space on the page but
      never shows them, not even when someone selects the page or searches
@@ -59,6 +59,7 @@
   --menu-size: calc(1.734 * var(--u));
   --caption-size: max(11px, calc(1.2 * var(--u)));
   --body-size: max(13px, calc(1.31 * var(--u)));
+  --cv-size: 14.5px;                    /* the About page: a fixed size, like on Cargo */
 
   --mono: "Libertinus Mono", "Courier New", Courier, monospace;
 }
@@ -98,13 +99,20 @@ body {
   letter-spacing: 0.015em;
 }
 
+/* Links to other websites are blue. Links that stay on this website (they
+   have no "https:" or "mailto:" in front, or they point at erin-morris.com)
+   are orange. Neither changes colour after it has been visited. */
 a {
   color: var(--link);
   text-decoration: none;
 }
 
-a:visited {
-  color: var(--link-visited);
+a:not([href*=":"]),
+a[href^="https://erin-morris.com"],
+a[href^="https://www.erin-morris.com"],
+a[href^="http://erin-morris.com"],
+a[href^="http://www.erin-morris.com"] {
+  color: var(--link-here);
 }
 
 a:hover {
@@ -297,15 +305,33 @@ body.zoom-open {
   outline: none;
 }
 
+/* How the zoom's caption breaks when it's too long for one line (the rules
+   are explained in site.js, above fillCaption).
+   The two parts, "Title," and "2025, 16" x 12"", each stay in one piece, so
+   the caption breaks right after the title. */
+.caption-part {
+  display: inline-block;
+}
+
+/* A title too long for one line: the lines are evened out instead. */
+.zoom-caption.is-balanced {
+  text-wrap: balance;
+}
+
 /* --------------------------------------------------------------------------
    The About page (CV)
    -------------------------------------------------------------------------- */
 
-/* A narrow column a little left of centre, like on Cargo. */
+/* The same column as on Cargo: it starts a quarter of the way across the
+   window plus 13 units, and it is half the window wide minus 25 units, so it
+   widens and narrows with the window exactly as it did there. */
 .cv {
-  margin: 0 0 0 38.7vw;
-  padding: calc(7.5 * var(--u)) 0 calc(10 * var(--u));
-  width: 15.8em;
+  margin: 0 0 0 calc(25% + 13 * var(--u));
+  /* 5 units and one empty line above your name, as on Cargo. */
+  padding: calc(5 * var(--u) + 1.3em) 0 calc(10 * var(--u));
+  width: calc(50% - 25 * var(--u));
+  font-size: var(--cv-size);
+  letter-spacing: 0.015em;
 }
 
 .cv p,
@@ -334,6 +360,7 @@ body.zoom-open {
     max-width: 30em;
     margin: 0 auto;
     padding: calc(7.2 * var(--u)) 20px 60px;
+    font-size: var(--body-size);
   }
 }
 

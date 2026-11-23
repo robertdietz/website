@@ -94,6 +94,8 @@
         openZoom(index);
       });
 
+      // Plain text here (it's hidden, but its space keeps the gaps between
+      // paintings exactly as on Cargo). The zoom shows it in two parts.
       var caption = document.createElement('figcaption');
       caption.textContent = work.caption || work.title || '';
 
@@ -138,6 +140,40 @@
   }
 
   // What a screen reader says, and what search engines read.
+  // The zoom's caption. It follows three rules, in this order:
+  //  1. If the whole caption fits on one line, it's one line.
+  //  2. If not, but the title fits on one line, it breaks right after the
+  //     title: "Title," on the first line, "2025, 16" x 12"" on the next.
+  //  3. If the title alone needs more than one line, the caption is left as
+  //     plain text and the browser evens out the length of its lines.
+  // It's worked out again whenever the window changes size.
+  function fillCaption(element, work) {
+    var text = work.caption || work.title || '';
+    var title = work.title || '';
+    element.className = 'zoom-caption';
+    element.textContent = text;
+    if (!title || text.indexOf(title) !== 0 || text.length === title.length) return;
+
+    // Two parts that each stay in one piece (style.css: .caption-part).
+    var details = text.slice(title.length).replace(/^\s*,\s*/, '');
+    var first = document.createElement('span');
+    var second = document.createElement('span');
+    first.className = second.className = 'caption-part';
+    first.textContent = title + ',';
+    second.textContent = details;
+    element.textContent = '';
+    element.appendChild(first);
+    element.appendChild(document.createTextNode(' '));
+    element.appendChild(second);
+
+    // Rule 3: the title itself wraps, so go back to plain, balanced text.
+    var lineHeight = parseFloat(getComputedStyle(element).lineHeight) || 16;
+    if (first.getBoundingClientRect().height > lineHeight * 1.5) {
+      element.textContent = text;
+      element.className = 'zoom-caption is-balanced';
+    }
+  }
+
   function altText(work) {
     var text = work.title || '';
     if (work.year) text += ', ' + work.year;
@@ -171,7 +207,9 @@
       }
     });
     window.addEventListener('resize', function () {
-      if (current >= 0) placeZoomImage(works[current]);
+      if (current < 0) return;
+      fillCaption(zoomCaption, works[current]);
+      placeZoomImage(works[current]);
     });
   }
 
@@ -188,6 +226,7 @@
     current = index;
     var work = works[index];
     var feedImage = buttons[index] && buttons[index].querySelector('img');
+    fillCaption(zoomCaption, work); // first, so the picture can make room for it
     var box = placeZoomImage(work);
     // While the large file loads, show the one already on the page.
     var shown = feedImage && feedImage.currentSrc;
@@ -197,7 +236,6 @@
     zoomImage.sizes = Math.ceil(box.width) + 'px';
     zoomImage.srcset = srcset(work);
     zoomImage.src = largest(work).src;
-    zoomCaption.textContent = work.caption || work.title || '';
     zoom.setAttribute('aria-label', work.title || 'Painting');
     if (work.slug && window.history && history.replaceState) {
       history.replaceState(null, '', '#' + work.slug);
@@ -209,7 +247,10 @@
     var unit = unitInPixels();
     var side = Math.max(10, unit);
     var top = unit;
-    var bottom = Math.max(42, 4.5 * unit);
+    // Room for a one-line caption, plus more if this caption needs extra lines.
+    var lineHeight = parseFloat(getComputedStyle(zoomCaption).lineHeight) || 0;
+    var extraLines = Math.max(0, zoomCaption.offsetHeight - lineHeight - 1);
+    var bottom = Math.max(42, 4.5 * unit) + extraLines;
     var roomW = window.innerWidth - 2 * side;
     var roomH = window.innerHeight - top - bottom;
     var ratio = work.width / work.height;

@@ -1,0 +1,4 @@
+# Files your computer makes that shouldn't go online
+.DS_Store
+Thumbs.db
+desktop.ini

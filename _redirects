@@ -1,0 +1,4 @@
+# Cloudflare Pages reads this file. Old Cargo addresses -> new ones, so links
+# people saved or shared keep working.
+/images-1   /   301
+/about      /cv 301

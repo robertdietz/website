@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erin Morris</title>
+<meta name="description" content="Paintings by Erin Morris.">
+<link rel="canonical" href="https://erin-morris.com/">
+
+<!-- What shows up when someone shares a link to the site. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Erin Morris">
+<meta property="og:description" content="Paintings by Erin Morris.">
+<meta property="og:url" content="https://erin-morris.com/">
+<meta property="og:image" content="https://erin-morris.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="assets/fonts/libertinus-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- The list of paintings (written by the tools; see the README). -->
+<script src="works.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+
+<nav class="menu" aria-label="Main">
+  <a href="index.html" aria-current="page">Images</a>
+  <a href="cv.html">About</a>
+</nav>
+
+<!-- site.js fills this with the paintings listed in works.js. -->
+<main id="feed" class="feed" aria-label="Paintings">
+  <noscript><p class="noscript">Please turn on JavaScript to see the paintings.</p></noscript>
+</main>
+
+<!-- The traffic at the bottom of the page: two copies side by side, so it loops. -->
+<div class="traffic" aria-hidden="true">
+<div class="traffic-track"><pre>                                                                                                                          __________________________  ___                                                                             
+                                                                                         _________________________       |                          ||   \                                                                            
+                     /\\      _____                          _____                      |   |     |     |    | |  \      |        ~~~~--            || ---“-.               __                                                        
+      ,-----,       /  \\____/__|__\_                    ___/__|__\___                  |___|_____|_____|____|_|___\     |              ….          ||    |__\_               \, ,----,            ,-----,                            
+   ,--'---:---`--, /   | _      |    ` |                |      |      `|                |                    | |    \    |                          ||         ‘]             ,----:---`-*,     ,--'---:---`--,                       
+  ==(o)-----(o)==J      `(o)-------(o)=                 `(o)------(o)'                  `--(o)(o)--------------(o)--'    `---(o)(o)-----------(o)(o)’'''----(o)-"             =(o)----(o)==”    ==(o)-----(o)=-'                      </pre><pre>                                                                                                                          __________________________  ___                                                                             
+                                                                                         _________________________       |                          ||   \                                                                            
+                     /\\      _____                          _____                      |   |     |     |    | |  \      |        ~~~~--            || ---“-.               __                                                        
+      ,-----,       /  \\____/__|__\_                    ___/__|__\___                  |___|_____|_____|____|_|___\     |              ….          ||    |__\_               \, ,----,            ,-----,                            
+   ,--'---:---`--, /   | _      |    ` |                |      |      `|                |                    | |    \    |                          ||         ‘]             ,----:---`-*,     ,--'---:---`--,                       
+  ==(o)-----(o)==J      `(o)-------(o)=                 `(o)------(o)'                  `--(o)(o)--------------(o)--'    `---(o)(o)-----------(o)(o)’'''----(o)-"             =(o)----(o)==”    ==(o)-----(o)=-'                      </pre></div>
+</div>
+
+<!-- The zoomed painting. Hidden until a painting is clicked. -->
+<div id="zoom" class="zoom" role="dialog" aria-modal="true" tabindex="-1" hidden>
+  <img class="zoom-image" alt="">
+  <p class="zoom-caption"></p>
+</div>
+
+</body>
+</html>

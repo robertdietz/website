@@ -343,6 +343,13 @@ body.zoom-open {
   line-height: 1.3;
 }
 
+/* When an entry needs two or three lines, even out their lengths so a word
+   or two isn't left hanging on its own last line. Delete this rule to go
+   back to Cargo's line breaks. */
+.cv p {
+  text-wrap: balance;
+}
+
 .cv h2 {
   margin-top: 2.6em;
   margin-bottom: 0;

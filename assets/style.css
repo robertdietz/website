@@ -59,6 +59,7 @@
      so they never grow with the window. */
   --menu-size: 19.18px;
   --caption-size: max(11px, calc(1.2 * var(--u)));
+  --zoom-caption-size: var(--caption-size); /* the caption under an enlarged painting */
   --body-size: max(13px, calc(1.31 * var(--u)));
   --cv-size: 14.5px;                    /* the About page */
 
@@ -70,8 +71,9 @@
 }
 
 /* Mobile view: windows 768px wide or less (where Cargo switches too), and
-   any window taller than it is wide. The menu moves to the top, and the menu
-   and the About text are the same fixed size. */
+   any window taller than it is wide. The menu moves to the top, and the menu,
+   the About text and the caption of an enlarged painting are all the same
+   fixed size. */
 @media (orientation: portrait), (max-width: 768px) {
   :root {
     --u: max(1.44vh, 2.49vw);
@@ -79,6 +81,7 @@
     --side: 10px;
     --menu-size: 16px;
     --cv-size: var(--menu-size);
+    --zoom-caption-size: var(--menu-size);
   }
 }
 
@@ -303,7 +306,7 @@ body.zoom-open {
   bottom: 2%;
   margin: 0;
   padding: 0 var(--side);
-  font-size: var(--caption-size);
+  font-size: var(--zoom-caption-size);
   line-height: 1.3;
   color: var(--text);
   text-align: center;

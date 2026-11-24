@@ -41,6 +41,7 @@
   var buttons = [];
   var current = -1;
   var openedAt = 0;
+  var usingKeyboard = false; // was the last thing pressed a key (not a finger or mouse)?
 
   buildFeed();
   setUpZoom();
@@ -92,6 +93,9 @@
       button.appendChild(img);
       button.addEventListener('click', function () {
         openZoom(index);
+      });
+      button.addEventListener('blur', function () {
+        button.classList.remove('quiet-focus');
       });
 
       // Plain text here (it's hidden, but its space keeps the gaps between
@@ -185,6 +189,11 @@
 
   function setUpZoom() {
     if (!zoom || !zoomImage) return;
+    // Closing the zoom puts focus back on the painting, so keyboard and
+    // screen-reader users keep their place. Only keyboard users need to see a
+    // ring around it; after a tap or click it would just look odd.
+    document.addEventListener('keydown', function () { usingKeyboard = true; }, true);
+    document.addEventListener('pointerdown', function () { usingKeyboard = false; }, true);
     zoom.addEventListener('click', closeZoom);
     zoom.addEventListener('wheel', closeOnScroll, { passive: true });
     zoom.addEventListener('touchmove', closeOnScroll, { passive: true });
@@ -277,6 +286,7 @@
     zoomImage.removeAttribute('src');
     var button = buttons[index];
     if (button) {
+      button.classList.toggle('quiet-focus', !usingKeyboard); // style.css: no ring
       button.focus({ preventScroll: true });
       var rect = button.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) {

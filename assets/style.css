@@ -235,6 +235,21 @@ a:active,
   }
 }
 
+/* Mobile view: every painting is as wide as the screen (inside the side
+   margins), whatever its scale, and its height follows from its shape.
+   Delete this block to size paintings by their scale on phones too. */
+@media (orientation: portrait), (max-width: 768px) {
+  .work,
+  .work-open,
+  .work img {
+    width: 100%;
+  }
+
+  .work img {
+    height: auto;
+  }
+}
+
 .work img.is-loaded {
   background: none;
 }
@@ -343,10 +358,10 @@ body.zoom-open {
    window plus 13 units, and it is half the window wide minus 25 units, so it
    widens and narrows with the window exactly as it did there. */
 .cv {
-  margin: 0 auto;
+  margin: 0 0 0 calc(25% + 13 * var(--u));
   /* 5 units and one empty line above your name, as on Cargo. */
   padding: calc(5 * var(--u) + 1.3em) 0 calc(10 * var(--u));
-  width: calc(60% - 25 * var(--u));
+  width: calc(50% - 25 * var(--u));
   min-width: calc(var(--cv-min-chars) * (1ch + 0.015em));
   font-size: var(--cv-size);
   letter-spacing: 0.015em;

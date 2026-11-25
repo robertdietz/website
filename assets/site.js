@@ -127,7 +127,7 @@
   function feedSizes(work, lazy) {
     var ratio = work.width / work.height;
     var widest = (Number(work.scale) * UNIT_VH * ratio).toFixed(2);
-    var estimate = '(orientation: portrait) 100vw, min(' + widest + 'vh, 100vw)';
+    var estimate = '(orientation: portrait) 100vw, (max-width: 768px) 100vw, min(' + widest + 'vh, 100vw)';
     return lazy ? 'auto, ' + estimate : estimate;
   }
 

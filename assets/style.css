@@ -343,10 +343,10 @@ body.zoom-open {
    window plus 13 units, and it is half the window wide minus 25 units, so it
    widens and narrows with the window exactly as it did there. */
 .cv {
-  margin: 0 0 0 calc(25% + 13 * var(--u));
+  margin: 0 auto;
   /* 5 units and one empty line above your name, as on Cargo. */
   padding: calc(5 * var(--u) + 1.3em) 0 calc(10 * var(--u));
-  width: calc(50% - 25 * var(--u));
+  width: calc(60% - 25 * var(--u));
   min-width: calc(var(--cv-min-chars) * (1ch + 0.015em));
   font-size: var(--cv-size);
   letter-spacing: 0.015em;

@@ -55,13 +55,20 @@
   --gap: calc(11.9 * var(--u));       /* between one caption and the next painting */
   --side: max(10px, var(--u));        /* smallest margin left and right */
 
-  /* Text sizes. The menu and the About page are fixed sizes, like on Cargo,
-     so they never grow with the window. */
+  /* Text. Every piece of text on the site uses this one font, size, line
+     height and letter spacing: the About page, the paintings' captions, the
+     traffic and the dog. The only exception is the menu on a computer, just
+     below. Phones have their own text size, in the mobile block further down.
+     Sizes are fixed, like on Cargo, so text never grows with the window. */
+  --text-size: 14.5px;
+  --line-height: 1.3;
+  --letter-spacing: 0.015em;
+
+  /* The menu on a computer: bigger, with more room between the two words.
+     On a phone it's the same as all other text. */
   --menu-size: 19.18px;
-  --caption-size: max(11px, calc(1.2 * var(--u)));
-  --zoom-caption-size: var(--cv-size);  /* an enlarged painting's caption matches the About text */
-  --body-size: max(13px, calc(1.31 * var(--u)));
-  --cv-size: 14.5px;                    /* the About page */
+  --menu-line-height: 2.6;
+  --menu-letter-spacing: 0.027em;
 
   /* The About column is never narrower than this many characters while the
      menu is down the left side (it was about this wide in your screenshot). */
@@ -71,16 +78,17 @@
 }
 
 /* Mobile view: windows 768px wide or less (where Cargo switches too), and
-   any window taller than it is wide. The menu moves to the top, and the menu,
-   the About text and the caption of an enlarged painting are all the same
-   fixed size. */
+   any window taller than it is wide. The menu moves to the top, and all text,
+   the menu included, is one size. */
 @media (orientation: portrait), (max-width: 768px) {
   :root {
     --u: max(1.44vh, 2.49vw);
     --feed-top: calc(7.2 * var(--u));
     --side: 10px;
-    --menu-size: 16px;
-    --cv-size: var(--menu-size);
+    --text-size: 16px;
+    --menu-size: var(--text-size);
+    --menu-line-height: var(--line-height);
+    --menu-letter-spacing: var(--letter-spacing);
   }
 }
 
@@ -104,9 +112,16 @@ body {
   background: var(--background);
   color: var(--text);
   font-family: var(--mono);
-  font-size: var(--body-size);
-  line-height: 1.3;
-  letter-spacing: 0.015em;
+  font-size: var(--text-size);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter-spacing);
+}
+
+/* All text takes its font, size, line height and letter spacing from body
+   above. Browsers give <pre> (the traffic and the dog) a monospace font and
+   size of their own, so this undoes that. */
+pre {
+  font: inherit;
 }
 
 /* Links to other websites are blue. Links that stay on this website (they
@@ -153,8 +168,8 @@ a:active,
   display: flex;
   flex-direction: column;
   font-size: var(--menu-size);
-  line-height: 2.6;
-  letter-spacing: 0.027em;
+  line-height: var(--menu-line-height);
+  letter-spacing: var(--menu-letter-spacing);
 }
 
 .menu a,
@@ -169,8 +184,9 @@ a:active,
     right: 0;
     flex-direction: row;
     justify-content: space-around;
-    padding: calc(var(--u) - 2px) 5vw 0;
-    line-height: 1.6;
+    /* 0.15em makes up for the menu's line height going from 1.6 to 1.3, so
+       the two words sit exactly where they did before. */
+    padding: calc(var(--u) - 2px + 0.15em) 5vw 0;
     pointer-events: none; /* clicks between the two words reach the painting underneath */
   }
 
@@ -260,8 +276,6 @@ a:active,
   min-width: 100%;
   margin-top: calc(0.8 * var(--u));
   padding-top: calc(0.52 * var(--u));
-  font-size: var(--caption-size);
-  line-height: 1.3;
   color: var(--text);
   text-align: center;
   visibility: var(--feed-captions);
@@ -285,12 +299,9 @@ a:active,
   padding: 0 0 10px;
 }
 
+/* The traffic uses the same type as all other text (see body). */
 .traffic pre {
   margin: 0;
-  font-family: monospace;
-  font-size: 14.5px;
-  line-height: 1.3;
-  letter-spacing: 0;
   color: var(--text);
 }
 
@@ -327,8 +338,6 @@ body.zoom-open {
   bottom: 2%;
   margin: 0;
   padding: 0 var(--side);
-  font-size: var(--zoom-caption-size);
-  line-height: 1.3;
   color: var(--text);
   text-align: center;
 }
@@ -362,18 +371,16 @@ body.zoom-open {
   /* 5 units and one empty line above your name, as on Cargo. */
   padding: calc(5 * var(--u) + 1.3em) 0 calc(10 * var(--u));
   width: calc(50% - 25 * var(--u));
-  min-width: calc(var(--cv-min-chars) * (1ch + 0.015em));
-  font-size: var(--cv-size);
-  letter-spacing: 0.015em;
+  min-width: calc(var(--cv-min-chars) * (1ch + var(--letter-spacing)));
 }
 
+/* Headings are the same size and weight as the rest of the text. */
 .cv p,
 .cv h1,
 .cv h2 {
   margin: 0 0 1.3em;
   font-size: 1em;
   font-weight: 400;
-  line-height: 1.3;
 }
 
 /* When an entry needs two or three lines, even out their lengths so a word
